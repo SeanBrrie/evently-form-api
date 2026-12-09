@@ -30,6 +30,7 @@ Swagger UI documents every endpoint at http://localhost:8080/swagger-ui.html, wi
 | `POST` | `/api/events/{eventId}/form` | Create the event's form from its type's template |
 | `GET` | `/api/events/{eventId}/form` | Get the form and its fields |
 | `POST` | `/api/events/{eventId}/form/submissions` | Submit answers |
+| `GET` | `/api/forms/{formId}/submissions` | List the form's submissions |
 
 Create a borrel, its form and a submission:
 
@@ -44,7 +45,7 @@ curl -X POST localhost:8080/api/events/{id}/form/submissions -H 'Content-Type: a
   -d '{"answers":{"name":"Ada","email":"ada@example.com","dateOfBirth":"1990-05-01"}}'
 ```
 
-The same requests are in a Postman collection: import [`postman/evently-form-api.postman_collection.json`](postman/evently-form-api.postman_collection.json) and run them in order. Creating the event saves its id for the other two.
+The same requests are in a Postman collection: import [`postman/evently-form-api.postman_collection.json`](postman/evently-form-api.postman_collection.json) and run them in order. Creating the event and the form saves their ids for the requests after them.
 
 Event types are `WORKSHOP`, `BORREL` and `MEETUP`. The form's `GET` response lists the field keys to submit.
 
@@ -85,12 +86,11 @@ mvn test
 - Each event has at most one form. Its fields come from a template per event type, so a borrel asks for a date of birth and a workshop for an experience level.
 - Each field type (text, email, number, date, choice) has its own validator. The app fails at startup if a field type has none.
 - Answers are validated against the form's fields, then stored as normalized text, such as dates as `yyyy-MM-dd`. The field type says how to read them back.
-- Hibernate creates the tables (`ddl-auto=update`). A production setup would use migrations such as Flyway.
-- Neither container runs as root. Both drop all Linux capabilities, and the app's filesystem is read-only.
+- Hibernate creates the tables (`ddl-auto=update`).
+- Neither container runs as root.
 
 ## Not implemented
 
-- Listing the submissions of a form.
 - Editing or deleting a form after it is created.
 - All unit- and E2E tests
 - Authentication.
