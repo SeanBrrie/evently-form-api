@@ -1,8 +1,8 @@
 package org.example.event;
 
 import jakarta.validation.Valid;
-import org.example.event.dto.EventRequest;
-import org.example.event.dto.EventResponse;
+import org.example.event.dto.EventRequestDto;
+import org.example.event.dto.EventResponseDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,8 +31,8 @@ public class EventController {
     }
 
     @PostMapping
-    public ResponseEntity<EventResponse> create(@Valid @RequestBody EventRequest request) {
-        EventResponse created = eventService.create(request);
+    public ResponseEntity<EventResponseDto> create(@Valid @RequestBody EventRequestDto request) {
+        EventResponseDto created = eventService.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(created.id())
@@ -41,17 +41,17 @@ public class EventController {
     }
 
     @GetMapping
-    public List<EventResponse> findAll() {
+    public List<EventResponseDto> findAll() {
         return eventService.findAll();
     }
 
     @GetMapping("/{id}")
-    public EventResponse findById(@PathVariable UUID id) {
+    public EventResponseDto findById(@PathVariable UUID id) {
         return eventService.findById(id);
     }
 
     @PutMapping("/{id}")
-    public EventResponse update(@PathVariable UUID id, @Valid @RequestBody EventRequest request) {
+    public EventResponseDto update(@PathVariable UUID id, @Valid @RequestBody EventRequestDto request) {
         return eventService.update(id, request);
     }
 

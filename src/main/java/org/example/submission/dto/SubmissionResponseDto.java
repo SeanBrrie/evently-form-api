@@ -7,14 +7,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public record SubmissionResponse(
+public record SubmissionResponseDto(
         UUID id,
         UUID formId,
         Instant submittedAt,
         Map<String, String> answers
 ) {
-    public static SubmissionResponse from(Submission submission) {
-        return new SubmissionResponse(
+    public static SubmissionResponseDto from(Submission submission) {
+        return new SubmissionResponseDto(
                 submission.getId(),
                 submission.getForm().getId(),
                 submission.getSubmittedAt(),

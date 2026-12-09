@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
-public record EventResponse(
+public record EventResponseDto(
         UUID id,
         String title,
         String description,
@@ -15,8 +15,8 @@ public record EventResponse(
         EventType type,
         Instant createdAt
 ) {
-    public static EventResponse from(Event event) {
-        return new EventResponse(
+    public static EventResponseDto from(Event event) {
+        return new EventResponseDto(
                 event.getId(),
                 event.getTitle(),
                 event.getDescription(),

@@ -8,7 +8,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
-public record FormResponse(
+public record FormResponseDto(
         UUID id,
         UUID eventId,
         String title,
@@ -35,8 +35,8 @@ public record FormResponse(
         }
     }
 
-    public static FormResponse from(Form form) {
-        return new FormResponse(
+    public static FormResponseDto from(Form form) {
+        return new FormResponseDto(
                 form.getId(),
                 form.getEvent().getId(),
                 form.getTitle(),
