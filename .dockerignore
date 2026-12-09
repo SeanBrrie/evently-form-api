@@ -6,3 +6,4 @@ target/
 compose.yaml
 Dockerfile
 .dockerignore
+.env

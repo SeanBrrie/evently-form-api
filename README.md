@@ -60,7 +60,15 @@ Error codes: `REQUIRED`, `INVALID_TYPE` (wrong JSON type), `INVALID_FORMAT` (rig
 
 ## Configuration
 
-The app connects to Postgres through `DB_URL`, `DB_USERNAME` and `DB_PASSWORD`. Without them it uses `jdbc:postgresql://localhost:5433/evently` with user and password `evently`, which is the `db` service in `compose.yaml`. To run the app from an IDE, start only the database:
+Docker Compose reads `DB_NAME`, `DB_USERNAME` and `DB_PASSWORD` from a `.env` file. Without one it uses `evently_db`, `evently_user` and `evently_password`. To change them:
+
+```bash
+cp .env.example .env
+```
+
+Change them before the first start, because Postgres only creates the database and user when the `db-data` volume is empty. After a change, run `docker compose down -v` to start over.
+
+Outside Docker, the app reads `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` from the environment. The defaults in `application.properties` point to the `db` service on `localhost:5433`. To run the app from an IDE, start only the database:
 
 ```bash
 docker compose up db
