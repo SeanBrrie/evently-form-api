@@ -88,4 +88,5 @@ mvn test
 
 - Listing the submissions of a form.
 - Editing or deleting a form after it is created.
+- All unit- and E2E tests
 - Authentication.
