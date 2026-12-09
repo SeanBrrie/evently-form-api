@@ -18,6 +18,8 @@ curl localhost:8080/api/events
 
 ## API
 
+Swagger UI documents every endpoint at http://localhost:8080/swagger-ui.html, with the OpenAPI spec at http://localhost:8080/v3/api-docs.
+
 | Method | Endpoint | Description |
 |---|---|---|
 | `POST` | `/api/events` | Create an event |
