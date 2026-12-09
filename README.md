@@ -93,4 +93,5 @@ mvn test
 
 - Editing or deleting a form after it is created.
 - All unit- and E2E tests
+- CI/CD workflows
 - Authentication.
