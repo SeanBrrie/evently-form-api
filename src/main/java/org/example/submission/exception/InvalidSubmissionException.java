@@ -1,21 +1,20 @@
 package org.example.submission.exception;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import org.example.validation.FieldValidationError;
 
-/** Thrown when a submission's answers don't fit the form; holds one message per field key. */
+import java.util.List;
+
+/** Thrown when a submission's answers don't fit the form; holds every error, in form order. */
 public class InvalidSubmissionException extends RuntimeException {
 
-    private final Map<String, String> errors;
+    private final List<FieldValidationError> errors;
 
-    public InvalidSubmissionException(Map<String, String> errors) {
+    public InvalidSubmissionException(List<FieldValidationError> errors) {
         super("Invalid submission: " + errors);
-        // Keeps the form's field order, so errors read top to bottom like the form.
-        this.errors = Collections.unmodifiableMap(new LinkedHashMap<>(errors));
+        this.errors = List.copyOf(errors);
     }
 
-    public Map<String, String> getErrors() {
+    public List<FieldValidationError> getErrors() {
         return errors;
     }
 }
