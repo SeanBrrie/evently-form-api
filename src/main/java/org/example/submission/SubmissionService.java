@@ -33,7 +33,7 @@ public class SubmissionService {
     @Transactional
     public SubmissionResponseDto create(UUID eventId, SubmissionRequestDto request) {
         Form form = formRepository.findByEventId(eventId)
-                .orElseThrow(() -> new FormNotFoundException(eventId));
+                .orElseThrow(() -> FormNotFoundException.forEvent(eventId));
         if (!form.isOpen(Instant.now())) {
             throw new FormClosedException(eventId);
         }
@@ -43,5 +43,14 @@ public class SubmissionService {
         }
         Submission submission = new Submission(form, validator.normalize(form, request.answers()));
         return SubmissionResponseDto.from(submissionRepository.save(submission));
+    }
+
+    @Transactional(readOnly = true)
+    public List<SubmissionResponseDto> findByFormId(UUID formId) {
+        Form form = formRepository.findById(formId)
+                .orElseThrow(() -> FormNotFoundException.withId(formId));
+        return submissionRepository.findByFormOrderBySubmittedAtAsc(form).stream()
+                .map(SubmissionResponseDto::from)
+                .toList();
     }
 }

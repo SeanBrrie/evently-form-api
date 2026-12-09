@@ -4,18 +4,18 @@ import jakarta.validation.Valid;
 import org.example.submission.dto.SubmissionRequestDto;
 import org.example.submission.dto.SubmissionResponseDto;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/events/{eventId}/form/submissions")
 public class SubmissionController {
 
     private final SubmissionService submissionService;
@@ -24,7 +24,7 @@ public class SubmissionController {
         this.submissionService = submissionService;
     }
 
-    @PostMapping
+    @PostMapping("/api/events/{eventId}/form/submissions")
     public ResponseEntity<SubmissionResponseDto> create(@PathVariable UUID eventId,
                                                         @Valid @RequestBody SubmissionRequestDto request) {
         SubmissionResponseDto created = submissionService.create(eventId, request);
@@ -33,5 +33,10 @@ public class SubmissionController {
                 .buildAndExpand(created.id())
                 .toUri();
         return ResponseEntity.created(location).body(created);
+    }
+
+    @GetMapping("/api/forms/{formId}/submissions")
+    public List<SubmissionResponseDto> findByFormId(@PathVariable UUID formId) {
+        return submissionService.findByFormId(formId);
     }
 }
