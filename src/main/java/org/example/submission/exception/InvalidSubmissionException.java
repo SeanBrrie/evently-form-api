@@ -1,4 +1,4 @@
-package org.example.submission;
+package org.example.submission.exception;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;

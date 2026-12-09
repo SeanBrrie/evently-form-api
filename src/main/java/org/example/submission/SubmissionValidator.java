@@ -2,6 +2,7 @@ package org.example.submission;
 
 import org.example.form.Form;
 import org.example.form.FormField;
+import org.example.submission.exception.InvalidSubmissionException;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -13,21 +14,12 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-/**
- * Checks a submission's answers against the form's fields: required fields must be filled in,
- * every answer must match its field type, and answers for unknown fields are rejected.
- */
 @Component
 public class SubmissionValidator {
 
-    // Deliberately simple: something@something.something. Real validation means sending a mail.
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
-    /**
-     * Returns the answers as text, ready to store.
-     *
-     * @throws InvalidSubmissionException with every problem found, not just the first
-     */
+
     public Map<String, String> validate(Form form, Map<String, Object> answers) {
         Map<String, String> errors = new LinkedHashMap<>();
         Map<String, String> valid = new LinkedHashMap<>();
@@ -63,7 +55,6 @@ public class SubmissionValidator {
         return answer == null || (answer instanceof String text && text.isBlank());
     }
 
-    /** Returns an error message, or null when the answer fits the field. */
     private static String checkType(FormField field, Object answer) {
         return switch (field.getType()) {
             case TEXT -> answer instanceof String ? null : "must be text";

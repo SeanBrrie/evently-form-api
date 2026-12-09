@@ -4,6 +4,7 @@ import org.example.event.Event;
 import org.example.event.EventType;
 import org.example.form.Form;
 import org.example.form.FormBuilder;
+import org.example.submission.exception.InvalidSubmissionException;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

@@ -1,6 +1,6 @@
-package org.example;
+package org.example.common;
 
-import org.example.submission.InvalidSubmissionException;
+import org.example.submission.exception.InvalidSubmissionException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
