@@ -1,0 +1,8 @@
+target/
+.git/
+.idea/
+*.iml
+*.md
+compose.yaml
+Dockerfile
+.dockerignore
