@@ -44,6 +44,8 @@ curl -X POST localhost:8080/api/events/{id}/form/submissions -H 'Content-Type: a
   -d '{"answers":{"name":"Ada","email":"ada@example.com","dateOfBirth":"1990-05-01"}}'
 ```
 
+The same requests are in a Postman collection: import [`postman/evently-form-api.postman_collection.json`](postman/evently-form-api.postman_collection.json) and run them in order. Creating the event saves its id for the other two.
+
 Event types are `WORKSHOP`, `BORREL` and `MEETUP`. The form's `GET` response lists the field keys to submit.
 
 A missing event or form returns 404. A second form for the same event, or a submission after `closesAt`, returns 409. Invalid input returns 400 with every error at once:

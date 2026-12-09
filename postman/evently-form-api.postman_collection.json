@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Evently form API",
+    "description": "Create an event, give it a form and submit answers. Run the requests in order: \"Create event\" saves the new event's id in the eventId collection variable, which the other two requests use.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "eventId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Create event",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Event created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('eventId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Vrijdagborrel\",\n  \"startsAt\": \"2027-01-15T17:00:00+01:00\",\n  \"type\": \"BORREL\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/events",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "Create form",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Form created', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Aanmelden\",\n  \"closesAt\": \"2027-01-14T23:59:00+01:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/events/{{eventId}}/form",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "events", "{{eventId}}", "form"]
+        }
+      }
+    },
+    {
+      "name": "Submit answers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Submission created', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"name\": \"Ada\",\n    \"email\": \"ada@example.com\",\n    \"dateOfBirth\": \"1990-05-01\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/events/{{eventId}}/form/submissions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "events", "{{eventId}}", "form", "submissions"]
+        }
+      }
+    }
+  ]
+}
