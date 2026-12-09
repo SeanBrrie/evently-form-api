@@ -3,6 +3,7 @@ package org.example.event;
 import org.example.event.dto.EventRequest;
 import org.example.event.dto.EventResponse;
 import org.example.form.FormRepository;
+import org.example.submission.SubmissionRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,10 +17,13 @@ public class EventService {
 
     private final EventRepository eventRepository;
     private final FormRepository formRepository;
+    private final SubmissionRepository submissionRepository;
 
-    public EventService(EventRepository eventRepository, FormRepository formRepository) {
+    public EventService(EventRepository eventRepository, FormRepository formRepository,
+                        SubmissionRepository submissionRepository) {
         this.eventRepository = eventRepository;
         this.formRepository = formRepository;
+        this.submissionRepository = submissionRepository;
     }
 
     @Transactional
@@ -50,8 +54,11 @@ public class EventService {
     @Transactional
     public void delete(UUID id) {
         Event event = getEvent(id);
-        // The form references the event, so it has to go first.
-        formRepository.findByEventId(id).ifPresent(formRepository::delete);
+        // Submissions reference the form and the form references the event, so delete bottom-up.
+        formRepository.findByEventId(id).ifPresent(form -> {
+            submissionRepository.deleteByForm(form);
+            formRepository.delete(form);
+        });
         eventRepository.delete(event);
     }
 

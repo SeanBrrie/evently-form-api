@@ -57,17 +57,15 @@ public class Form {
     }
 
     @PrePersist
-    void onCreate() {
+    private void onCreate() {
         this.createdAt = Instant.now();
     }
 
-    /** Adds a field at the end of the form; its position is its index in the list. */
     public void addField(FormField field) {
         field.attachTo(this, fields.size());
         fields.add(field);
     }
 
-    /** Whether submissions are still accepted at the given moment. */
     public boolean isOpen(Instant now) {
         return now.isBefore(closesAt);
     }
