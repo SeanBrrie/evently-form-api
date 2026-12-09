@@ -32,7 +32,6 @@ public class Submission {
     @JoinColumn(name = "form_id", nullable = false)
     private Form form;
 
-    /** The answers by field key, stored as text; they are validated against the form's fields first. */
     @ElementCollection
     @CollectionTable(name = "submission_answers", joinColumns = @JoinColumn(name = "submission_id"))
     @MapKeyColumn(name = "field_key")
@@ -42,7 +41,6 @@ public class Submission {
     @Column(nullable = false, updatable = false)
     private Instant submittedAt;
 
-    // Required by JPA; not meant to be used by application code.
     protected Submission() {
     }
 
@@ -52,7 +50,7 @@ public class Submission {
     }
 
     @PrePersist
-    void onCreate() {
+    private void onCreate() {
         this.submittedAt = Instant.now();
     }
 

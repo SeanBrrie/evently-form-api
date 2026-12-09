@@ -49,7 +49,7 @@ public class Event {
     }
 
     @PrePersist
-    void onCreate() {
+    private void onCreate() {
         this.createdAt = Instant.now();
     }
 

@@ -27,7 +27,6 @@ public class SubmissionService {
         this.validator = validator;
     }
 
-    /** Stores the answers for the event's form, after checking them against the form's fields. */
     @Transactional
     public SubmissionResponse create(UUID eventId, SubmissionRequest request) {
         Form form = formRepository.findByEventId(eventId)
