@@ -2,6 +2,7 @@ package org.example.event;
 
 import org.example.event.dto.EventRequest;
 import org.example.event.dto.EventResponse;
+import org.example.form.FormRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,9 +15,11 @@ import java.util.UUID;
 public class EventService {
 
     private final EventRepository eventRepository;
+    private final FormRepository formRepository;
 
-    public EventService(EventRepository eventRepository) {
+    public EventService(EventRepository eventRepository, FormRepository formRepository) {
         this.eventRepository = eventRepository;
+        this.formRepository = formRepository;
     }
 
     @Transactional
@@ -46,7 +49,10 @@ public class EventService {
 
     @Transactional
     public void delete(UUID id) {
-        eventRepository.delete(getEvent(id));
+        Event event = getEvent(id);
+        // The form references the event, so it has to go first.
+        formRepository.findByEventId(id).ifPresent(formRepository::delete);
+        eventRepository.delete(event);
     }
 
     private Event getEvent(UUID id) {
