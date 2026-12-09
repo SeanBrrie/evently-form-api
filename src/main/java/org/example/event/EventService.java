@@ -2,12 +2,11 @@ package org.example.event;
 
 import org.example.event.dto.EventRequestDto;
 import org.example.event.dto.EventResponseDto;
+import org.example.event.exception.EventNotFoundException;
 import org.example.form.FormRepository;
 import org.example.submission.SubmissionRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -64,6 +63,6 @@ public class EventService {
 
     private Event getEvent(UUID id) {
         return eventRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event with id " + id + " not found"));
+                .orElseThrow(() -> new EventNotFoundException(id));
     }
 }
