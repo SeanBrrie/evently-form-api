@@ -1,7 +1,7 @@
 package org.example.event;
 
-import org.example.event.dto.EventRequest;
-import org.example.event.dto.EventResponse;
+import org.example.event.dto.EventRequestDto;
+import org.example.event.dto.EventResponseDto;
 import org.example.form.FormRepository;
 import org.example.submission.SubmissionRepository;
 import org.springframework.http.HttpStatus;
@@ -27,28 +27,28 @@ public class EventService {
     }
 
     @Transactional
-    public EventResponse create(EventRequest request) {
+    public EventResponseDto create(EventRequestDto request) {
         Event event = new Event(request.title(), request.description(), request.startsAt(), request.type());
-        return EventResponse.from(eventRepository.save(event));
+        return EventResponseDto.from(eventRepository.save(event));
     }
 
     @Transactional(readOnly = true)
-    public List<EventResponse> findAll() {
+    public List<EventResponseDto> findAll() {
         return eventRepository.findAll().stream()
-                .map(EventResponse::from)
+                .map(EventResponseDto::from)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public EventResponse findById(UUID id) {
-        return EventResponse.from(getEvent(id));
+    public EventResponseDto findById(UUID id) {
+        return EventResponseDto.from(getEvent(id));
     }
 
     @Transactional
-    public EventResponse update(UUID id, EventRequest request) {
+    public EventResponseDto update(UUID id, EventRequestDto request) {
         Event event = getEvent(id);
         event.update(request.title(), request.description(), request.startsAt(), request.type());
-        return EventResponse.from(event);
+        return EventResponseDto.from(event);
     }
 
     @Transactional

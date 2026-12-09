@@ -1,8 +1,8 @@
 package org.example.form;
 
 import jakarta.validation.Valid;
-import org.example.form.dto.CreateFormRequest;
-import org.example.form.dto.FormResponse;
+import org.example.form.dto.CreateFormRequestDto;
+import org.example.form.dto.FormResponseDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,15 +25,15 @@ public class FormController {
     }
 
     @PostMapping
-    public ResponseEntity<FormResponse> create(@PathVariable UUID eventId, @Valid @RequestBody CreateFormRequest request) {
-        FormResponse created = formService.create(eventId, request);
+    public ResponseEntity<FormResponseDto> create(@PathVariable UUID eventId, @Valid @RequestBody CreateFormRequestDto request) {
+        FormResponseDto created = formService.create(eventId, request);
         // The form lives at the same URL it was posted to (one form per event).
         return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequestUri().build().toUri())
                 .body(created);
     }
 
     @GetMapping
-    public FormResponse findByEventId(@PathVariable UUID eventId) {
+    public FormResponseDto findByEventId(@PathVariable UUID eventId) {
         return formService.findByEventId(eventId);
     }
 }

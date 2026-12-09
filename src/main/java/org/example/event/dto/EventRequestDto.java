@@ -8,7 +8,7 @@ import org.example.event.EventType;
 
 import java.time.OffsetDateTime;
 
-public record EventRequest(
+public record EventRequestDto(
         @NotBlank(message = "title is required")
         @Size(max = 255, message = "title must be at most 255 characters")
         String title,

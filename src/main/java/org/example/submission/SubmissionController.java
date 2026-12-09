@@ -1,8 +1,8 @@
 package org.example.submission;
 
 import jakarta.validation.Valid;
-import org.example.submission.dto.SubmissionRequest;
-import org.example.submission.dto.SubmissionResponse;
+import org.example.submission.dto.SubmissionRequestDto;
+import org.example.submission.dto.SubmissionResponseDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,9 +25,9 @@ public class SubmissionController {
     }
 
     @PostMapping
-    public ResponseEntity<SubmissionResponse> create(@PathVariable UUID eventId,
-                                                     @Valid @RequestBody SubmissionRequest request) {
-        SubmissionResponse created = submissionService.create(eventId, request);
+    public ResponseEntity<SubmissionResponseDto> create(@PathVariable UUID eventId,
+                                                        @Valid @RequestBody SubmissionRequestDto request) {
+        SubmissionResponseDto created = submissionService.create(eventId, request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
                 .buildAndExpand(created.id())

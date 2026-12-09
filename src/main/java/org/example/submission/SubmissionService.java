@@ -2,8 +2,8 @@ package org.example.submission;
 
 import org.example.form.Form;
 import org.example.form.FormRepository;
-import org.example.submission.dto.SubmissionRequest;
-import org.example.submission.dto.SubmissionResponse;
+import org.example.submission.dto.SubmissionRequestDto;
+import org.example.submission.dto.SubmissionResponseDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +28,7 @@ public class SubmissionService {
     }
 
     @Transactional
-    public SubmissionResponse create(UUID eventId, SubmissionRequest request) {
+    public SubmissionResponseDto create(UUID eventId, SubmissionRequestDto request) {
         Form form = formRepository.findByEventId(eventId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
                         "Form for event with id " + eventId + " not found"));
@@ -36,6 +36,6 @@ public class SubmissionService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Form for event with id " + eventId + " is closed");
         }
         Map<String, String> answers = validator.validate(form, request.answers());
-        return SubmissionResponse.from(submissionRepository.save(new Submission(form, answers)));
+        return SubmissionResponseDto.from(submissionRepository.save(new Submission(form, answers)));
     }
 }
