@@ -30,7 +30,7 @@ Swagger UI documents every endpoint at http://localhost:8080/swagger-ui.html, wi
 | `POST` | `/api/events/{eventId}/form` | Create the event's form from its type's template |
 | `GET` | `/api/events/{eventId}/form` | Get the form and its fields |
 | `POST` | `/api/events/{eventId}/form/submissions` | Submit answers |
-| `GET` | `/api/forms/{formId}/submissions` | List the form's submissions |
+| `GET` | `/api/events/{eventId}/form/submissions` | List the form's submissions |
 
 Create a borrel, its form and a submission:
 
@@ -45,7 +45,7 @@ curl -X POST localhost:8080/api/events/{id}/form/submissions -H 'Content-Type: a
   -d '{"answers":{"name":"Ada","email":"ada@example.com","dateOfBirth":"1990-05-01"}}'
 ```
 
-The same requests are in a Postman collection: import [`postman/evently-form-api.postman_collection.json`](postman/evently-form-api.postman_collection.json) and run them in order. Creating the event and the form saves their ids for the requests after them.
+The same requests are in a Postman collection: import [`postman/evently-form-api.postman_collection.json`](postman/evently-form-api.postman_collection.json) and run them in order. Creating the event saves its id for the requests after it.
 
 Event types are `WORKSHOP`, `BORREL` and `MEETUP`. The form's `GET` response lists the field keys to submit.
 

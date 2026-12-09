@@ -46,9 +46,9 @@ public class SubmissionService {
     }
 
     @Transactional(readOnly = true)
-    public List<SubmissionResponseDto> findByFormId(UUID formId) {
-        Form form = formRepository.findById(formId)
-                .orElseThrow(() -> FormNotFoundException.withId(formId));
+    public List<SubmissionResponseDto> findByEventId(UUID eventId) {
+        Form form = formRepository.findByEventId(eventId)
+                .orElseThrow(() -> FormNotFoundException.forEvent(eventId));
         return submissionRepository.findByFormOrderBySubmittedAtAsc(form).stream()
                 .map(SubmissionResponseDto::from)
                 .toList();

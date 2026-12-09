@@ -9,8 +9,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.jayway.jsonpath.JsonPath;
 
-import java.util.UUID;
-
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -36,7 +34,7 @@ class SubmissionControllerTest {
         submit(eventId, "{\"answers\": {\"name\": \"Ada\", \"email\": \"ada@example.com\", \"dateOfBirth\": \" 1990-05-01 \"}}");
         submit(eventId, "{\"answers\": {\"name\": \"Grace\", \"email\": \"grace@example.com\", \"dateOfBirth\": \"1985-12-09\", \"guests\": \"2.0\"}}");
 
-        mockMvc.perform(get("/api/forms/{formId}/submissions", formId))
+        mockMvc.perform(get("/api/events/{eventId}/form/submissions", eventId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].formId").value(formId))
@@ -48,20 +46,21 @@ class SubmissionControllerTest {
 
     @Test
     void formWithoutSubmissionsReturnsAnEmptyList() throws Exception {
-        String formId = createForm(createBorrel());
+        String eventId = createBorrel();
+        createForm(eventId);
 
-        mockMvc.perform(get("/api/forms/{formId}/submissions", formId))
+        mockMvc.perform(get("/api/events/{eventId}/form/submissions", eventId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(0)));
     }
 
     @Test
-    void unknownFormIsNotFound() throws Exception {
-        UUID formId = UUID.randomUUID();
+    void eventWithoutFormIsNotFound() throws Exception {
+        String eventId = createBorrel();
 
-        mockMvc.perform(get("/api/forms/{formId}/submissions", formId))
+        mockMvc.perform(get("/api/events/{eventId}/form/submissions", eventId))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.message").value("Form with id " + formId + " not found"));
+                .andExpect(jsonPath("$.message").value("Form for event with id " + eventId + " not found"));
     }
 
     private String createBorrel() throws Exception {

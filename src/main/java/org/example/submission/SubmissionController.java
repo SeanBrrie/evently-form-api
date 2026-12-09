@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
+@RequestMapping("/api/events/{eventId}/form/submissions")
 public class SubmissionController {
 
     private final SubmissionService submissionService;
@@ -24,7 +26,7 @@ public class SubmissionController {
         this.submissionService = submissionService;
     }
 
-    @PostMapping("/api/events/{eventId}/form/submissions")
+    @PostMapping
     public ResponseEntity<SubmissionResponseDto> create(@PathVariable UUID eventId,
                                                         @Valid @RequestBody SubmissionRequestDto request) {
         SubmissionResponseDto created = submissionService.create(eventId, request);
@@ -35,8 +37,8 @@ public class SubmissionController {
         return ResponseEntity.created(location).body(created);
     }
 
-    @GetMapping("/api/forms/{formId}/submissions")
-    public List<SubmissionResponseDto> findByFormId(@PathVariable UUID formId) {
-        return submissionService.findByFormId(formId);
+    @GetMapping
+    public List<SubmissionResponseDto> findByEventId(@PathVariable UUID eventId) {
+        return submissionService.findByEventId(eventId);
     }
 }

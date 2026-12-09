@@ -37,7 +37,7 @@ class OpenApiDocsTest {
                 .andExpect(jsonPath("$.paths['/api/events/{eventId}/form'].post").exists())
                 .andExpect(jsonPath("$.paths['/api/events/{eventId}/form'].get").exists())
                 .andExpect(jsonPath("$.paths['/api/events/{eventId}/form/submissions'].post").exists())
-                .andExpect(jsonPath("$.paths['/api/forms/{formId}/submissions'].get").exists());
+                .andExpect(jsonPath("$.paths['/api/events/{eventId}/form/submissions'].get").exists());
     }
 
     @Test
