@@ -1,4 +1,4 @@
-package org.example.validation;
+package org.example.validator;
 
 public enum FieldErrorCode {
     REQUIRED,

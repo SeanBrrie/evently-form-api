@@ -2,13 +2,7 @@ package org.example.form;
 
 import org.example.event.Event;
 import org.example.event.EventType;
-import org.example.validation.ChoiceFieldValidator;
-import org.example.validation.DateFieldValidator;
-import org.example.validation.EmailFieldValidator;
-import org.example.validation.NumberFieldValidator;
-import org.example.validation.TextFieldValidator;
-import org.example.validation.FieldErrorCode;
-import org.example.validation.FieldValidationError;
+import org.example.validator.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

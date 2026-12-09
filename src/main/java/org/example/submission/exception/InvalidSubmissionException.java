@@ -1,6 +1,6 @@
 package org.example.submission.exception;
 
-import org.example.validation.FieldValidationError;
+import org.example.validator.FieldValidationError;
 
 import java.util.List;
 

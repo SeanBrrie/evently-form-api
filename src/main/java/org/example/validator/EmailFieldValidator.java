@@ -1,4 +1,4 @@
-package org.example.validation;
+package org.example.validator;
 
 import org.example.form.FieldType;
 import org.example.form.FormField;

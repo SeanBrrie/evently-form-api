@@ -1,8 +1,8 @@
-package org.example.form;
+package org.example.validator;
 
-import org.example.validation.FieldErrorCode;
-import org.example.validation.FieldValidationError;
-import org.example.validation.FieldValidator;
+import org.example.form.FieldType;
+import org.example.form.Form;
+import org.example.form.FormField;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;

@@ -1,8 +1,8 @@
 package org.example.submission;
 
-import org.example.validation.FieldValidationError;
+import org.example.validator.FieldValidationError;
 import org.example.form.Form;
-import org.example.form.FormFieldValidator;
+import org.example.validator.FormFieldValidator;
 import org.example.form.FormRepository;
 import org.example.submission.dto.SubmissionRequestDto;
 import org.example.submission.dto.SubmissionResponseDto;

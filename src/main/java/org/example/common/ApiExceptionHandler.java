@@ -1,7 +1,7 @@
 package org.example.common;
 
-import org.example.validation.FieldErrorCode;
-import org.example.validation.FieldValidationError;
+import org.example.validator.FieldErrorCode;
+import org.example.validator.FieldValidationError;
 import org.example.submission.exception.InvalidSubmissionException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
