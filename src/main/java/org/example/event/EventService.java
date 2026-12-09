@@ -21,7 +21,7 @@ public class EventService {
 
     @Transactional
     public EventResponse create(EventRequest request) {
-        Event event = new Event(request.title(), request.description(), request.startsAt());
+        Event event = new Event(request.title(), request.description(), request.startsAt(), request.type());
         return EventResponse.from(eventRepository.save(event));
     }
 
@@ -40,8 +40,7 @@ public class EventService {
     @Transactional
     public EventResponse update(UUID id, EventRequest request) {
         Event event = getEvent(id);
-        // No save() needed: the entity is managed, so changes are flushed when the transaction commits.
-        event.update(request.title(), request.description(), request.startsAt());
+        event.update(request.title(), request.description(), request.startsAt(), request.type());
         return EventResponse.from(event);
     }
 
