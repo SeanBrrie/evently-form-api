@@ -4,11 +4,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import org.example.event.EventType;
+
 import java.time.OffsetDateTime;
 
-/**
- * Request body for creating and updating an event.
- */
 public record EventRequest(
         @NotBlank(message = "title is required")
         @Size(max = 255, message = "title must be at most 255 characters")
@@ -18,6 +17,9 @@ public record EventRequest(
         String description,
 
         @NotNull(message = "startsAt is required")
-        OffsetDateTime startsAt
+        OffsetDateTime startsAt,
+
+        @NotNull(message = "type is required")
+        EventType type
 ) {
 }

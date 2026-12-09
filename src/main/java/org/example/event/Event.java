@@ -2,6 +2,8 @@ package org.example.event;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -29,17 +31,21 @@ public class Event {
     @Column(nullable = false)
     private OffsetDateTime startsAt;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EventType type;
+
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
-    // Required by JPA; not meant to be used by application code.
     protected Event() {
     }
 
-    public Event(String title, String description, OffsetDateTime startsAt) {
+    public Event(String title, String description, OffsetDateTime startsAt, EventType type) {
         this.title = title;
         this.description = description;
         this.startsAt = startsAt;
+        this.type = type;
     }
 
     @PrePersist
@@ -47,10 +53,11 @@ public class Event {
         this.createdAt = Instant.now();
     }
 
-    public void update(String title, String description, OffsetDateTime startsAt) {
+    public void update(String title, String description, OffsetDateTime startsAt, EventType type) {
         this.title = title;
         this.description = description;
         this.startsAt = startsAt;
+        this.type = type;
     }
 
     public UUID getId() {
@@ -67,6 +74,10 @@ public class Event {
 
     public OffsetDateTime getStartsAt() {
         return startsAt;
+    }
+
+    public EventType getType() {
+        return type;
     }
 
     public Instant getCreatedAt() {
