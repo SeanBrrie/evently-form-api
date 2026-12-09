@@ -16,14 +16,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Maps the API's exceptions to HTTP responses. Validation failures return a message plus a list of
- * field errors; not-found (404) and conflict (409) errors return just a message.
- */
+
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
-    // Bean Validation annotations that mean "this value is missing".
     private static final Set<String> MISSING = Set.of("NotNull", "NotBlank", "NotEmpty");
 
     public record ErrorResponse(String message) {
@@ -50,7 +46,6 @@ public class ApiExceptionHandler {
         return new ValidationErrorResponse("Invalid submission", e.getErrors());
     }
 
-    /** Bean Validation failures on request bodies (@Valid), e.g. a missing title or answers. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ValidationErrorResponse handleInvalidRequest(MethodArgumentNotValidException e) {

@@ -8,9 +8,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Optional;
 
-/**
- * Accepts ISO dates (yyyy-MM-dd). LocalDate.parse is strict, so 2027-02-30 is rejected.
- */
 @Component
 public class DateFieldValidator implements FieldValidator {
 

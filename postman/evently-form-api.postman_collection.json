@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Evently form API",
-    "description": "Create an event, give it a form and submit answers. Run the requests in order: \"Create event\" saves the new event's id in the eventId collection variable, which the other two requests use.",
+    "description": "Create an event, give it a form, submit answers and list them. Run the requests in order: \"Create event\" saves the new event's id in the eventId collection variable and \"Create form\" saves the form's id in formId, which the later requests use.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -11,6 +11,10 @@
     },
     {
       "key": "eventId",
+      "value": ""
+    },
+    {
+      "key": "formId",
       "value": ""
     }
   ],
@@ -22,10 +26,7 @@
           "listen": "test",
           "script": {
             "type": "text/javascript",
-            "exec": [
-              "pm.test('Event created', () => pm.response.to.have.status(201));",
-              "pm.collectionVariables.set('eventId', pm.response.json().id);"
-            ]
+            "exec": ["pm.test('Event created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('eventId', pm.response.json().id);"]
           }
         }
       ],
@@ -55,9 +56,7 @@
           "listen": "test",
           "script": {
             "type": "text/javascript",
-            "exec": [
-              "pm.test('Form created', () => pm.response.to.have.status(201));"
-            ]
+            "exec": ["pm.test('Form created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('formId', pm.response.json().id);"]
           }
         }
       ],
@@ -87,9 +86,7 @@
           "listen": "test",
           "script": {
             "type": "text/javascript",
-            "exec": [
-              "pm.test('Submission created', () => pm.response.to.have.status(201));"
-            ]
+            "exec": ["pm.test('Submission created', () => pm.response.to.have.status(201));"]
           }
         }
       ],
@@ -109,6 +106,27 @@
           "raw": "{{baseUrl}}/api/events/{{eventId}}/form/submissions",
           "host": ["{{baseUrl}}"],
           "path": ["api", "events", "{{eventId}}", "form", "submissions"]
+        }
+      }
+    },
+    {
+      "name": "List submissions",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Submissions listed', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/forms/{{formId}}/submissions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "forms", "{{formId}}", "submissions"]
         }
       }
     }

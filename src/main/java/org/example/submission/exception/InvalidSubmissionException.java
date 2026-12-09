@@ -4,7 +4,6 @@ import org.example.validator.FieldValidationError;
 
 import java.util.List;
 
-/** Thrown when a submission's answers don't fit the form; holds every error, in form order. */
 public class InvalidSubmissionException extends RuntimeException {
 
     private final List<FieldValidationError> errors;

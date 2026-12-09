@@ -42,6 +42,6 @@ public class FormService {
     public FormResponseDto findByEventId(UUID eventId) {
         return formRepository.findByEventId(eventId)
                 .map(FormResponseDto::from)
-                .orElseThrow(() -> new FormNotFoundException(eventId));
+                .orElseThrow(() -> FormNotFoundException.forEvent(eventId));
     }
 }

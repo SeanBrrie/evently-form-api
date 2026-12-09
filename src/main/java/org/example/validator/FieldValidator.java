@@ -5,7 +5,6 @@ import org.example.form.FormField;
 
 import java.util.Optional;
 
-/** Checks and normalizes non-empty answers for one field type. Each field type has exactly one implementation. */
 public interface FieldValidator {
 
     FieldType supports();

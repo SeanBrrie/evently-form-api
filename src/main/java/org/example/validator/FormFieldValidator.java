@@ -31,7 +31,6 @@ public class FormFieldValidator {
         }
     }
 
-    /** Returns every problem with the answers, in form order; empty when all answers are valid. */
     public List<FieldValidationError> validate(Form form, Map<String, Object> answers) {
         List<FieldValidationError> errors = new ArrayList<>();
 
@@ -54,10 +53,6 @@ public class FormFieldValidator {
         return errors;
     }
 
-    /**
-     * Returns the answers as they are stored, in form order; skipped optional fields are left out.
-     * Only call this with answers that passed {@link #validate}.
-     */
     public Map<String, String> normalize(Form form, Map<String, Object> answers) {
         Map<String, String> normalized = new LinkedHashMap<>();
         for (FormField field : form.getFields()) {

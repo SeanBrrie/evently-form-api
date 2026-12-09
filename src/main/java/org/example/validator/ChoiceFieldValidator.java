@@ -6,9 +6,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
-/**
- * Accepts one of the field's options, matched exactly (after trimming), so "Bier" is not "bier".
- */
 @Component
 public class ChoiceFieldValidator implements FieldValidator {
 

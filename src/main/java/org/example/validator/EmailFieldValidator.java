@@ -7,9 +7,7 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-/**
- * Accepts something@something.something. Deliberately simple: the only real check is sending a mail.
- */
+
 @Component
 public class EmailFieldValidator implements FieldValidator {
 

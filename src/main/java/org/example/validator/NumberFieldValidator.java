@@ -7,9 +7,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.util.Optional;
 
-/**
- * Accepts a JSON number (2) or a numeric string ("2"), since form inputs often send numbers as text.
- */
+
 @Component
 public class NumberFieldValidator implements FieldValidator {
 
