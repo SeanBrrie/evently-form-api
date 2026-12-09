@@ -53,7 +53,7 @@ public class FormDirector {
                 .addChoiceField("role", "Functie", false,
                         List.of("developer", "designer", "product", "management", "student", "anders"))
                 .addChoiceField("referral", "Hoe heb je ons gevonden?", false,
-                        List.of("linkedin", "collega", "website", "meetup.com", "anders"))
+                        List.of("linkedin", "collega", "website", "anders"))
                 .addTextField("topic", "Onderwerp voor een volgende meetup", false)
                 .build();
     }
