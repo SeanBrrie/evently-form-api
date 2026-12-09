@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17-alpine
+    user: postgres
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Values come from .env when it exists; the defaults after :- are for local development.
+    environment:
+      POSTGRES_DB: ${DB_NAME:-evently_db}
+      POSTGRES_USER: ${DB_USERNAME:-evently_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-evently_password}
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build: .
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-evently_db}
+      DB_USERNAME: ${DB_USERNAME:-evently_user}
+      DB_PASSWORD: ${DB_PASSWORD:-evently_password}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
