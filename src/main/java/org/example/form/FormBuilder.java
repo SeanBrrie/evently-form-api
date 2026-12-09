@@ -22,16 +22,12 @@ public class FormBuilder {
         this.closesAt = closesAt;
     }
 
-    public FormBuilder addNameField() {
-        return addTextField("name", "Naam", true);
-    }
-
-    public FormBuilder addEmailField() {
-        return add(new FormField("email", "E-mailadres", FieldType.EMAIL, true));
-    }
-
     public FormBuilder addTextField(String key, String label, boolean required) {
         return add(new FormField(key, label, FieldType.TEXT, required));
+    }
+
+    public FormBuilder addEmailField(String key, String label, boolean required) {
+        return add(new FormField(key, label, FieldType.EMAIL, required));
     }
 
     public FormBuilder addNumberField(String key, String label, boolean required) {

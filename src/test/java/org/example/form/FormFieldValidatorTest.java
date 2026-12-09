@@ -28,8 +28,8 @@ class FormFieldValidatorTest {
             new Event("Borrel", null, OffsetDateTime.now(), EventType.BORREL),
             "Sign-up",
             Instant.now().plus(7, ChronoUnit.DAYS))
-            .addNameField()
-            .addEmailField()
+            .addTextField("name", "Naam", true)
+            .addEmailField("email", "E-mailadres", true)
             .addDateField("dateOfBirth", "Geboortedatum", true)
             .addNumberField("guests", "Aantal introducés", false)
             .addChoiceField("drink", "Voorkeur drankje", false, List.of("bier", "wijn"))

@@ -6,7 +6,6 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    # Values come from .env when it exists; the defaults after :- are for local development.
     environment:
       POSTGRES_DB: ${DB_NAME:-evently_db}
       POSTGRES_USER: ${DB_USERNAME:-evently_user}

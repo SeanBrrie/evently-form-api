@@ -20,8 +20,8 @@ class FormBuilderTest {
     @Test
     void addsOnlyTheFieldsWhoseStepsAreCalled() {
         Form form = new FormBuilder(event, "Sign-up", closesAt)
-                .addNameField()
-                .addEmailField()
+                .addTextField("name", "Naam", true)
+                .addEmailField("email", "E-mailadres", true)
                 .addChoiceField("size", "T-shirt size", false, List.of("S", "M", "L"))
                 .build();
 
@@ -42,7 +42,7 @@ class FormBuilderTest {
 
     @Test
     void rejectsDuplicateKeys() {
-        FormBuilder builder = new FormBuilder(event, "Sign-up", closesAt).addNameField();
+        FormBuilder builder = new FormBuilder(event, "Sign-up", closesAt).addTextField("name", "Naam", true);
 
         assertThatThrownBy(() -> builder.addTextField("name", "Name again", false))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -58,7 +58,7 @@ class FormBuilderTest {
 
     @Test
     void formIsOpenOnlyBeforeClosesAt() {
-        Form form = new FormBuilder(event, "Sign-up", closesAt).addNameField().build();
+        Form form = new FormBuilder(event, "Sign-up", closesAt).addTextField("name", "Naam", true).build();
 
         assertThat(form.isOpen(closesAt.minusSeconds(1))).isTrue();
         assertThat(form.isOpen(closesAt)).isFalse();

@@ -20,8 +20,8 @@ public class FormDirector {
 
     private Form workshop(FormBuilder builder) {
         return builder
-                .addNameField()
-                .addEmailField()
+                .addTextField("name", "Naam", true)
+                .addEmailField("email", "E-mailadres", true)
                 .addTextField("company", "Organisatie", false)
                 .addChoiceField("experienceLevel", "Ervaringsniveau", true,
                         List.of("beginner", "gemiddeld", "gevorderd"))
@@ -35,8 +35,8 @@ public class FormDirector {
 
     private Form borrel(FormBuilder builder) {
         return builder
-                .addNameField()
-                .addEmailField()
+                .addTextField("name", "Naam", true)
+                .addEmailField("email", "E-mailadres", true)
                 .addDateField("dateOfBirth", "Geboortedatum", true)
                 .addNumberField("guests", "Aantal introducés", false)
                 .addChoiceField("drinkPreference", "Voorkeur drankje", false,
@@ -47,8 +47,8 @@ public class FormDirector {
 
     private Form meetup(FormBuilder builder) {
         return builder
-                .addNameField()
-                .addEmailField()
+                .addTextField("name", "Naam", true)
+                .addEmailField("email", "E-mailadres", true)
                 .addTextField("company", "Bedrijf", false)
                 .addChoiceField("role", "Functie", false,
                         List.of("developer", "designer", "product", "management", "student", "anders"))
