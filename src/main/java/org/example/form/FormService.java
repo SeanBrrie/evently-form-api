@@ -2,12 +2,13 @@ package org.example.form;
 
 import org.example.event.Event;
 import org.example.event.EventRepository;
+import org.example.event.exception.EventNotFoundException;
 import org.example.form.dto.CreateFormRequestDto;
 import org.example.form.dto.FormResponseDto;
-import org.springframework.http.HttpStatus;
+import org.example.form.exception.FormAlreadyExistsException;
+import org.example.form.exception.FormNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.UUID;
 
@@ -28,10 +29,9 @@ public class FormService {
     @Transactional
     public FormResponseDto create(UUID eventId, CreateFormRequestDto request) {
         Event event = eventRepository.findById(eventId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                        "Event with id " + eventId + " not found"));
+                .orElseThrow(() -> new EventNotFoundException(eventId));
         if (formRepository.existsByEventId(eventId)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Event with id " + eventId + " already has a form");
+            throw new FormAlreadyExistsException(eventId);
         }
         Form form = formDirector.build(event, request.title(), request.closesAt().toInstant());
         return FormResponseDto.from(formRepository.save(form));
@@ -42,7 +42,6 @@ public class FormService {
     public FormResponseDto findByEventId(UUID eventId) {
         return formRepository.findByEventId(eventId)
                 .map(FormResponseDto::from)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
-                        "Form for event with id " + eventId + " not found"));
+                .orElseThrow(() -> new FormNotFoundException(eventId));
     }
 }
